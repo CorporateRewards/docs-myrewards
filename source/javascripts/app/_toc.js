@@ -82,7 +82,14 @@
         }
         var thisTitle = $best.data("title");
         if (thisTitle !== undefined && thisTitle.length > 0) {
-          document.title = thisTitle.replace(htmlPattern, "").replace(/[<>]/g, "") + " – " + originalTitle;
+          // Strip tags until none are left: a single pass can leave a tag behind when they are nested or malformed.
+          var plainTitle = thisTitle;
+          var previousTitle;
+          do {
+            previousTitle = plainTitle;
+            plainTitle = plainTitle.replace(htmlPattern, "");
+          } while (plainTitle !== previousTitle);
+          document.title = plainTitle + " – " + originalTitle;
         } else {
           document.title = originalTitle;
         }

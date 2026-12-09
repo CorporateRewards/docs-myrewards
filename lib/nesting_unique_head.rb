@@ -8,7 +8,10 @@ class NestingUniqueHeadCounter < Middleman::Renderers::MiddlemanRedcarpetHTML
   end
 
   def header(text, header_level)
-    friendly_text = text.gsub(/<[^>]*>/,"").gsub(/[<>]/, "").parameterize
+    # Strip tags until none are left: a single pass can leave a tag behind when they are nested or malformed.
+    stripped = text
+    stripped = stripped.gsub(/<[^>]*>/, "") while stripped.match?(/<[^>]*>/)
+    friendly_text = stripped.parameterize
     @@headers_history[header_level] = text.parameterize
 
     if header_level > 1
