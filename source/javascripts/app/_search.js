@@ -78,7 +78,8 @@
         searchResults.empty();
         $.each(results, function (index, result) {
           var elem = document.getElementById(result.ref);
-          searchResults.append("<li><a href='#" + result.ref + "'>" + $(elem).text() + "</a></li>");
+          // Build the node instead of concatenating HTML, so the heading's text is never parsed as markup.
+          searchResults.append($('<li></li>').append($('<a></a>').attr('href', '#' + result.ref).text($(elem).text())));
         });
         highlight.call(searchInput);
       } else {
