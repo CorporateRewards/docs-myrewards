@@ -6,10 +6,13 @@ def toc_data(page_content)
   # get a flat list of headers
   headers = []
   html_doc.css('h1, h2, h3').each do |header|
+    # Strip tags until none are left: a single pass can leave a tag behind when they are nested or malformed.
+    title = header.children.to_s
+    title = title.gsub(/<[^>]*>/, '') while title.match?(/<[^>]*>/)
     headers.push({
       id: header.attribute('id').to_s,
       content: header.children,
-      title: header.children.to_s.gsub(/<[^>]*>/, ''),
+      title: title,
       level: header.name[1].to_i,
       children: []
     })
