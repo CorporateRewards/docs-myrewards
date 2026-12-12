@@ -136,12 +136,15 @@ Account Closure | Programme config dependant | Debit only
 
 Example below shows a transaction that will credit 100 points to a user debited from the programme balance. On the user's points statement a reason of 'Employee of the month' will be shown.
 
+Optionally, set `send_notifications` to `true` to also send the programme's standard "Points awarded" email to the user. See the `send_notifications` parameter below for the rules.
+
 ``` http
 POST /api/v1/users/{user_id}/transactions HTTP/1.1
 Authorization: Token token={APIKEY}:{SECRETKEY}
 Content-Type: application/json
 
 {
+  "send_notifications": true,
   "transaction":  {
     "transaction_type": "Credit",
     "variety": "Programme points",
@@ -168,6 +171,7 @@ Content-Type: application/json
 
 Parameters | Type | Info
 ---------- | ---- | ----
+send_notifications | `boolean` | Optional - defaults to `false`. Sent at the top level of the request body, alongside `transaction`. When `true`, the programme's standard "Points awarded" email is sent to the user once the points have been credited. Uses the message configured in the programme's Reward messages. No email is sent when omitted or `false`, for debits, or when the transaction is rejected (for example invalid, zero points or the user is pending approval). A failure to send the email does not affect the transaction.
 transaction_type | `string` | one of 'Credit' or 'Debit'
 variety | `string` | Required - see above table and ensure validity with transaction_type
 points | `integer` | Required - always greater than 0
